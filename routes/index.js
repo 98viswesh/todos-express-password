@@ -48,6 +48,16 @@ router.get('/completed', ensureLoggedIn, fetchTodos, function(req, res, next) {
   res.render('index', { user: req.user });
 });
 
+/* GET todos as JSON for the upcoming single-page frontend. */
+router.get('/todos.json', function(req, res, next) {
+  db.all('SELECT id, title, completed FROM todos', function(err, rows) {
+    if (err) { return next(err); }
+    res.json(rows.map(function(row) {
+      return { id: row.id, title: row.title, completed: row.completed == 1 };
+    }));
+  });
+});
+
 router.post('/', ensureLoggedIn, function(req, res, next) {
   req.body.title = req.body.title.trim();
   next();
