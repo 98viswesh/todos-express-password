@@ -81,3 +81,5 @@ in the database associated with the authenticated user.
 ## Credit
 
 Created by [Jared Hanson](https://www.jaredhanson.me/)
+
+Quota test 3: author with no linked GitHub account (link revoked locally for the test).
