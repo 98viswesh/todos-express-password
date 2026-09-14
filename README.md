@@ -81,3 +81,5 @@ in the database associated with the authenticated user.
 ## Credit
 
 Created by [Jared Hanson](https://www.jaredhanson.me/)
+
+Quota test 1: local check of the monthly run limit (safe to close).
