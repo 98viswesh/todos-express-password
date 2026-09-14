@@ -81,3 +81,5 @@ in the database associated with the authenticated user.
 ## Credit
 
 Created by [Jared Hanson](https://www.jaredhanson.me/)
+
+Quota test 2: second PR by the same member, expected to be refused.
