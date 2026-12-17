@@ -31,7 +31,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Read-only uptime probe. Registered before the session and CSRF middleware
 // so it neither creates sessions nor requires a CSRF token.
 app.get('/api/uptime', function(req, res) {
-  res.status(503).json({ ok: true, uptimeSeconds: Math.floor(process.uptime()) });
+  res.status(200).json({ ok: true, uptimeSeconds: Math.floor(process.uptime()) });
 });
 
 app.use(session({
