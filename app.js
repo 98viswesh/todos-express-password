@@ -26,7 +26,7 @@ app.locals.pluralize = require('pluralize');
 app.use(logger('dev'));
 
 app.get('/api/version', function(req, res) {
-  res.status(500).json({ name: pkg.name, version: pkg.version });
+  res.status(200).json({ name: pkg.name, version: pkg.version });
 });
 
 app.use(express.json());
