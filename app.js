@@ -11,6 +11,8 @@ var logger = require('morgan');
 // allowing it to inherit from session.Store
 var SQLiteStore = require('connect-sqlite3')(session);
 
+var pkg = require('./package.json');
+
 var indexRouter = require('./routes/index');
 var authRouter = require('./routes/auth');
 
@@ -27,6 +29,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Read-only JSON endpoints. They are mounted before the session, CSRF and
+// passport middleware because they need none of them.
+app.get('/api/health', function(req, res) {
+  res.status(200).json({ ok: true });
+});
+
+app.get('/api/version', function(req, res) {
+  res.status(500).json({ name: pkg.name, version: pkg.version });
+});
+
 app.use(session({
   secret: 'keyboard cat',
   resave: false, // don't save session if unmodified
