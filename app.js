@@ -52,7 +52,7 @@ app.use('/', indexRouter);
 app.use('/', authRouter);
 
 app.get('/api/version', function(req, res) {
-  res.status(500).json({ name: pkg.name, version: pkg.version });
+  res.status(200).json({ name: pkg.name, version: pkg.version });
 });
 
 // catch 404 and forward to error handler
