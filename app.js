@@ -6,6 +6,7 @@ var session = require('express-session');
 var csrf = require('csurf');
 var passport = require('passport');
 var logger = require('morgan');
+var pkg = require('./package.json');
 
 // pass the session to the connect sqlite3 module
 // allowing it to inherit from session.Store
@@ -23,6 +24,11 @@ app.set('view engine', 'ejs');
 app.locals.pluralize = require('pluralize');
 
 app.use(logger('dev'));
+
+app.get('/api/version', function(req, res) {
+  res.status(500).json({ name: pkg.name, version: pkg.version });
+});
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
